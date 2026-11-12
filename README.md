@@ -214,6 +214,8 @@ Helper Methods:
   - NOTE: This is not an actual allocation! This is a tool to be able to divide a system up into 2 partitions, by calling this helper in 2 places - once, with a positive count, once with a negative count. Subsequent calls will return the same amount of memory!
 - `hawk.hardware.memory_total_{bytes,mib,gib}()`
   - Returns a float. Cast as needed.
+- `hawk.systemd_version()` - major version of the running systemd as int (e.g. `255`)
+  - `HAWK_MOCK_SYSTEMD_VERSION=<int>` overrides the detected version (offline/mock builds)
 
 ### Systemd Units and X-Hawk
 
