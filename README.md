@@ -184,7 +184,7 @@ Files placed in the `/usr/share/gs-hawk/<feather>` directory will be applied to 
 
 Hawk will smartly detect any systemd unit which was altered during the application of the changes.
 
-Any unit (`.service`, `.path`, `.timer`, `target`, `hook`) will be handled as configured in the `X-Hawk` section of the unit. See below for details.
+Any unit (`.service`, `.socket`, `.path`, `.timer`, `target`, `hook`) and its drop-ins will be handled as configured in the `X-Hawk` section of the unit. See below for details.
 
 Files in the Hawk folder will be copied over as-is, with 2 exceptions:
 
