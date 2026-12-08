@@ -12,7 +12,7 @@ from gshawk.systemd import systemd_unit_dir, container_unit_dir, parseSystemdUni
 from gshawk.util import FeatherConfig, write_file, error_from_exception, files, execution_time
 import gshawk.db
 
-reg = re.compile(r"^%s/(?P<unit>.*\.(service|timer|path|target|hook))($|\.d/)" % systemd_unit_dir)
+reg = re.compile(r"^%s/(?P<unit>.*\.(service|socket|timer|path|target|hook))($|\.d/)" % systemd_unit_dir)
 container_reg = re.compile(r"^%s/(?P<unit>.*)\.container$" % container_unit_dir)
 is_sysctl = re.compile(r"/etc/sysctl.d/.*")
 

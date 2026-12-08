@@ -243,6 +243,8 @@ WantedBy={{target}}
             while target_file in magic_files:
                 magic_files.remove(target_file)
 
+    # a unit and its drop-ins: changed if any of its files changed
+    changed = changed or units.get(unit, {}).get("changed", False)
     if '@' in unit or unit.endswith('.hook'):
         units[unit] = dummyUnit(changed, processConditions(config))
     else:
