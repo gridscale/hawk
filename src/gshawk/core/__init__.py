@@ -57,8 +57,6 @@ def handle_file(relative_source_file, absolute_target_dir, absolute_source_file,
             absolute_target_file = absolute_target_file.replace('.jinja2', '')
         unit_name = ''
         container_unit = False
-        if is_sysctl.search(absolute_target_file) != None:
-            global_args['reload_sysctl'] = True
         matches = reg.search(absolute_target_file)
         if matches != None:
             unit_name = matches.group('unit')
@@ -92,6 +90,11 @@ def handle_file(relative_source_file, absolute_target_dir, absolute_source_file,
         else:
             print("Source:", absolute_source_file, "Target:", absolute_target_file, "systemd unit:", False, "Binary:", binary, "feather:", feather.name)
             changed = write_file(relative_source_file, absolute_target_file, new_content, binary, feather,True)
+
+        # apply the sysctl files only when one of them changed: every reload also resets values
+        # that were set at runtime (e.g. by networkd)
+        if changed and is_sysctl.search(absolute_target_file) != None:
+            global_args['reload_sysctl'] = True
 
         if executable and not global_args['dry_run']:
             st = os.stat(absolute_target_file)
