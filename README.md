@@ -247,7 +247,7 @@ WantedBy=multi-user.target
 | `RestartOnConfigChange` | `yes` | If `yes` the affetcted service will restart if one of the paths specified via `ConfigFile` have changed |
 | `RestartOnUnitChange` | `yes` | If `yes` Hawk will restart the affected unit if the file content changed. Otherwise it is not restarted |
 | `ReloadOnConfigChange` | `no` | If `yes` the affetcted service will reload if one of the paths specified via `ConfigFile` have changed |
-| `EnableUnit` | `yes` |  If `yes`, `systemctl enable` is called on the unit. It is *only* started, if `StartUnit` is also `yes`, otherwise it is enabled, but not started. If `no`, disables the Unit. The unit will not be stopped unless `StopOnUnitDisable` is `yes`. |
+| `EnableUnit` | `yes` |  If `yes`, `systemctl enable` is called on the unit. It is *only* started, if `StartUnit` is also `yes`, otherwise it is enabled, but not started. If `no`, disables the Unit. The unit will not be stopped unless `StopOnUnitDisable` is `yes`. Ignored for podman quadlets (`.container`): their generated service is enabled by its `[Install]` section. |
 | `StopOnUnitDisable` | `no` | If `yes` a unit with `EnableUnit=no` and `StartUnit=no` will be stopped when deployed. Otherwise the state does not change |
 | `StartUnit` | `yes` | If `yes` the unit will get started upon rollout |
 | `ExecOnUnitChange` | - | This command will be executed on the node if the file content changed and the deployment conditions were met. Can be specified multiple times. Executed via `bash -c` |

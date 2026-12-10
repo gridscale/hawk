@@ -254,10 +254,12 @@ WantedBy={{target}}
         stop_on_disable = config.get("X-Hawk", "StopOnUnitDisable")[-1] == "yes"
         should_start = config.get("X-Hawk", "StartUnit")[-1] == "yes"
 
-        disable_unit = not should_enable
+        # a quadlet's service is generated: it cannot be enabled or disabled, its [Install] section
+        # decides
+        disable_unit = not should_enable and not container
         stop_unit = not should_start and (disable_unit and stop_on_disable)
         start_unit = should_start and not should_restart
-        enable_unit = should_enable
+        enable_unit = should_enable and not container
         restart_unit = should_restart and not (stop_unit or disable_unit)
 
         units[unit] = {
@@ -325,7 +327,10 @@ def run_unit_tasks():
         if systemd_offline or len(filtered) < 1:
             continue
     
-        _run_systemctl_with_fallback(["/usr/bin/systemctl", "reset-failed", unit])
+        # only a failed unit has a state to reset: systemctl reports an error for a unit that is
+        # not loaded (new, or never started)
+        if _run_with_timeout(["/usr/bin/systemctl", "is-failed", "--quiet", unit], 30) == 0:
+            _run_systemctl_with_fallback(["/usr/bin/systemctl", "reset-failed", unit])
     
         if actions["enable"]:
             _run_systemctl_with_fallback(["/usr/bin/systemctl", "reenable", unit])
