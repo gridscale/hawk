@@ -244,7 +244,7 @@ WantedBy=multi-user.target
 
 | Option | Default | Description |
 | ----- | -----| --------- |
-| `RestartOnConfigChange` | `yes` | If `yes` the affetcted service will restart if one of the paths specified via `ConfigFile` have changed |
+| `RestartOnConfigChange` | `yes` | If `yes` the affetcted service will restart if one of the paths specified via `ConfigFile` have changed. During a package installation (apt/dpkg holds the dpkg locks) the restart waits until it is done, at most 10 min, so the new binary and config are in place together (`hawk --wait-for-package-manager`). Best effort, not fool-proof: see `src/gshawk/package_lock.py`. |
 | `RestartOnUnitChange` | `yes` | If `yes` Hawk will restart the affected unit if the file content changed. Otherwise it is not restarted |
 | `ReloadOnConfigChange` | `no` | If `yes` the affetcted service will reload if one of the paths specified via `ConfigFile` have changed |
 | `EnableUnit` | `yes` |  If `yes`, `systemctl enable` is called on the unit. It is *only* started, if `StartUnit` is also `yes`, otherwise it is enabled, but not started. If `no`, disables the Unit. The unit will not be stopped unless `StopOnUnitDisable` is `yes`. Ignored for podman quadlets (`.container`): their generated service is enabled by its `[Install]` section. |

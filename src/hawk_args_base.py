@@ -19,3 +19,5 @@ parser.add_argument('--show-datasources', nargs='?', const=True, type=bool, acti
                     help='output merged datasource JSON and exit', default=False, required=False)
 parser.add_argument('--show-log-context', nargs='?', const=True, type=bool, action='store',
                     help='output log context JSON and exit', default=False, required=False)
+parser.add_argument('--wait-for-package-manager', metavar='<seconds>', type=float, action='store',
+                    help='wait until no apt/dpkg run holds the dpkg locks, at most <seconds>, then exit (handled before everything else; for the restarter units)', default=None, required=False)

@@ -17,6 +17,13 @@ sys.path.append('/usr/local/lib/gs-hawk') # plugin path
 sys.path.append('/usr/lib/gs-hawk') # packaged plugin path
 importlib.invalidate_caches()
 
+# before any other import of hawk (plugins, secrets, database lock): the restarter units
+# call this while a hawk run inside dpkg may be running
+if sys.argv[1:2] == ['--wait-for-package-manager'] and len(sys.argv) == 3:
+    from gshawk.package_lock import wait_for_package_manager
+    wait_for_package_manager(max_wait=float(sys.argv[2]))
+    sys.exit(0)
+
 import gshawk.vars
 import gshawk.args
 
