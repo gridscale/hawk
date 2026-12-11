@@ -1,4 +1,10 @@
 [Service]
 Type=oneshot
+# best effort: during a package installation wait until apt/dpkg is done, so binary and
+# config of the new version are in place (the postinst hawk run included). The wait gives
+# up after 10 min and lets the restart happen; 12 min stop a hung wait. See
+# gshawk/package_lock.py.
+ExecStartPre=/usr/bin/hawk --wait-for-package-manager 600
+TimeoutStartSec=12min
 ExecStartPre=-/usr/bin/systemctl reset-failed %i
 ExecStart=/usr/bin/systemctl reload --no-block %i
