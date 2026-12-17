@@ -83,6 +83,8 @@ deb: package $(OUTPUT_DIR)
 		--deb-pre-depends "libcap2-bin" \
 		-d "$(DEB_DEPENDENCIES)" \
 		--deb-recommends "$(DEB_RECOMMENDS)" \
+		--after-install debian/post_install \
+		--after-upgrade debian/post_install \
 		--prefix / \
 		-C $(BUILD_DIR) \
 		-p $(OUTPUT_DIR)/$(PACKAGE_NAME)_$(VERSION)_all.deb \

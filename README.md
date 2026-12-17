@@ -288,6 +288,7 @@ The package includes:
 - Binaries (`hawk`, `hawk-crypt`) in `/usr/bin/`
 - Systemd helper units in `/usr/lib/systemd/system/`
 - Directory for feathers in `/usr/share/gs-hawk/`
+- A postinst (`debian/post_install`) that runs `systemctl daemon-reload`, so an upgrade loads changed helper units
 
 ### Option 2: Virtual Environment
 
