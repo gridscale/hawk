@@ -1,0 +1,7 @@
+#!/bin/sh
+# gs-hawk ships the hawk-unit-restarter@/hawk-unit-reloader@ units. Other packages' postinst
+# runs hawk, which reloads systemd; nothing does that when only gs-hawk is upgraded, so
+# systemd would keep the old unit definitions. CI uses this script for install and upgrade.
+if [ -d /run/systemd/system ]; then
+    systemctl daemon-reload || true
+fi
